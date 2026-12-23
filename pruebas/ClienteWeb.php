@@ -10,7 +10,7 @@ final class ClienteWeb
     {
         $inicio = $this->pedir();
         $this->token = $this->leerToken($inicio['cuerpo']);
-        $respuesta = $this->post(['accion' => 'entrar', 'usuario' => $cuenta, 'clave' => 'Reparto02-demo!']);
+        $respuesta = $this->post(['accion' => 'entrar', 'usuario' => $cuenta, 'clave' => '123456789']);
         comprobar($respuesta['codigo'] === 303, "Ingreso $cuenta en $puerto", $respuesta['codigo']);
         $this->token = $this->leerToken($this->pedir()['cuerpo']);
     }

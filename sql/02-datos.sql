@@ -1,5 +1,5 @@
 INSERT INTO sedes VALUES (1,'Centro'),(2,'Sur');
-SET @clave_demo='$2y$10$9owBhjneTziiYBw0bH/B4OBuDiQ8nhoW02bQVJgwUqZM.ZDWoavgu';
+SET @clave_demo='$2y$10$SLuOacwj.0vcnQ06DLh/4OjRyVCH081a87UHqqgsw3ci4VLtfrmu2';
 INSERT INTO cuentas VALUES
     (1,'recolector_centro','Elena Vargas','recolector',1,@clave_demo),
     (2,'empacador_centro','Pablo Salas','empacador',1,@clave_demo),

@@ -11,13 +11,13 @@
     <a class="regreso" href="?vista=resumen">Limpiar</a>
 </form>
 <dl class="indicadores">
-    <div><dt>Demanda del resumen</dt><dd><?= e($totales['demanda']) ?></dd></div>
+    <div><dt>Unidades solicitadas</dt><dd><?= e($totales['demanda']) ?></dd></div>
     <div><dt>Unidades entregadas</dt><dd><?= e($totales['unidades']) ?></dd></div>
     <div><dt>Unidades pendientes</dt><dd><?= e($totales['faltantes']) ?></dd></div>
 </dl>
 <section class="tabla">
     <table>
-        <thead><tr><th>Sede</th><th>Fecha de la ola</th><th>Ola</th><th>Pedido</th><th class="numero">Demanda</th><th class="numero">Entregadas</th><th class="numero">Pendientes</th></tr></thead>
+        <thead><tr><th>Sede</th><th>Fecha del reparto</th><th>Reparto</th><th>Pedido</th><th class="numero">Solicitadas</th><th class="numero">Entregadas</th><th class="numero">Pendientes</th></tr></thead>
         <tbody>
         <?php foreach ($filas as $fila): ?>
             <tr><?php foreach ($fila as $columna => $valor): ?>

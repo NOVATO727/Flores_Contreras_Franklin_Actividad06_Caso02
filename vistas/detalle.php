@@ -1,9 +1,9 @@
 <?php $actual = $versiones[0]; ?>
-<a class="regreso" href="?vista=olas">← Expedientes</a>
+<a class="regreso" href="?vista=olas">← Ver repartos</a>
 <div class="encabezado">
     <div>
         <p class="ubicacion">Sede <?= e($actor['sede']) ?> · <?= e($ola['fecha']) ?></p>
-        <h1>Ola #<?= e($ola['id']) ?> · <?= e($producto['nombre']) ?></h1>
+        <h1>Reparto #<?= e($ola['id']) ?> · <?= e($producto['nombre']) ?></h1>
         <p>Documento <?= e($actual['documento']) ?> · Registrado por <?= e($actual['autor']) ?></p>
     </div>
     <span class="estado"><?= e($ola['estado']) ?></span>
@@ -20,7 +20,7 @@
         el <?= e(substr($recibo['fecha'], 0, 19)) ?>.</p>
     <div class="tabla">
         <table>
-            <thead><tr><th>Pedido</th><th class="numero">Demanda</th><th class="numero">Entregadas</th><th class="numero">Pendientes</th></tr></thead>
+            <thead><tr><th>Pedido</th><th class="numero">Solicitadas</th><th class="numero">Entregadas</th><th class="numero">Pendientes</th></tr></thead>
             <tbody>
             <?php foreach ($reparto as $fila): ?>
                 <tr><td><?= e($fila['codigo']) ?></td><td class="numero"><?= e($fila['demanda']) ?></td>
@@ -46,14 +46,14 @@
     </form>
 <?php endif ?>
 <section class="bloque">
-    <h2>Documentos y pedidos de origen</h2>
+    <h2>Documentos y pedidos</h2>
     <?php foreach ($versiones as $version): ?>
         <details class="panel documento" <?= $version['version'] === $actual['version'] ? 'open' : '' ?>>
             <summary>Versión <?= e($version['version']) ?> · <?= e($version['documento']) ?></summary>
             <p><?= e($version['recogidas']) ?> unidades recogidas · <?= e($version['autor']) ?> · <?= e(substr($version['registrada_en'], 0, 19)) ?></p>
             <div class="tabla">
                 <table>
-                    <thead><tr><th>Pedido</th><th>Prioridad</th><th>Registro</th><th class="numero">Pedido original</th></tr></thead>
+                    <thead><tr><th>Pedido</th><th>Prioridad</th><th>Fecha y hora</th><th class="numero">Cantidad original</th></tr></thead>
                     <tbody>
                     <?php foreach ($version['pedidos'] as $pedido): ?>
                         <tr><td><?= e($pedido['codigo']) ?></td><td><?= e($pedido['prioridad']) ?></td>

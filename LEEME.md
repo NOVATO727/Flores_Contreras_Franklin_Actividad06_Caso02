@@ -13,7 +13,9 @@ Se usó PHP 8.3 y MySQL 8.4. PHP requiere PDO MySQL, MySQLi y mbstring. Las prue
 
 ## Cuentas de demostración
 
-Todas usan la contraseña `Reparto02-demo!`.
+Todas usan la contraseña de prueba `123456789`.
+
+La guía llama «ola» al grupo de pedidos que se prepara en un recorrido. En la web ese registro se muestra como «reparto».
 
 | Perfil | Centro | Sur |
 | --- | --- | --- |

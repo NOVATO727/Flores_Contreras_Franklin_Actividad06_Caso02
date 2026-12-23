@@ -1,9 +1,9 @@
 <section class="acceso">
     <div>
-        <h1>Control de pedidos mayoristas</h1>
-        <p>Ingresa a tu sede para preparar, revisar o consultar el reparto.</p>
+        <h1>Pedidos mayoristas</h1>
+        <p>Ingresa con la cuenta de tu sede.</p>
         <details class="cuentas">
-            <summary>Cuentas de demostración</summary>
+            <summary>Usuarios de prueba</summary>
             <div class="tabla">
                 <table>
                     <thead><tr><th>Perfil</th><th>Centro</th><th>Sur</th></tr></thead>
@@ -14,7 +14,7 @@
                     </tbody>
                 </table>
             </div>
-            <p>Contraseña de las cuentas de prueba <code>Reparto02-demo!</code></p>
+            <p>Contraseña de prueba <code>123456789</code></p>
         </details>
     </div>
     <form class="panel campos" method="post" action="./">

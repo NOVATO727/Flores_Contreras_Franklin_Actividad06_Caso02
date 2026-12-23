@@ -1,19 +1,18 @@
 <div class="encabezado">
     <div>
         <p class="ubicacion">Sede <?= e($actor['sede']) ?></p>
-        <h1><?= $actor['rol'] === 'empacador' ? 'Revisión de repartos' : 'Expedientes de reparto' ?></h1>
-        <p>Consulta los pedidos, las unidades recogidas y el estado de cada ola.</p>
+        <h1><?= $actor['rol'] === 'empacador' ? 'Revisar repartos' : 'Repartos registrados' ?></h1>
     </div>
     <?php if ($actor['rol'] === 'recolector'): ?>
-        <a class="boton" href="?vista=nueva">Registrar ola</a>
+        <a class="boton" href="?vista=nueva">Registrar reparto</a>
     <?php endif ?>
 </div>
 <?php if ($olas === []): ?>
-    <p class="panel">Aún no hay expedientes en esta sede.</p>
+    <p class="panel">Aún no hay repartos en esta sede.</p>
 <?php else: ?>
     <section class="tabla">
         <table>
-            <thead><tr><th>Ola</th><th>Fecha</th><th>Documento</th><th class="numero">Recogidas</th><th>Estado</th><th>Acción</th></tr></thead>
+            <thead><tr><th>Reparto</th><th>Fecha</th><th>Documento</th><th class="numero">Unidades recogidas</th><th>Estado</th><th>Acción</th></tr></thead>
             <tbody>
             <?php foreach ($olas as $fila): ?>
                 <tr><td><strong>#<?= e($fila['id']) ?> · <?= e($fila['producto']) ?></strong><small><?= e($fila['autor']) ?></small></td>

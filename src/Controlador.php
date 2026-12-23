@@ -38,7 +38,7 @@ final class Controlador
                 vista('olas', ['actor' => $actor, 'olas' => $olas->lista($actor)]);
                 break;
             case 'detalle':
-                $datos = $olas->detalle($actor, entero($consulta['id'] ?? null, 'ola'));
+                $datos = $olas->detalle($actor, entero($consulta['id'] ?? null, 'reparto'));
                 $datos['actor'] = $actor;
                 $datos['clave'] = bin2hex(random_bytes(16));
                 if ($actor['rol'] === 'recolector' && (int) $actor['id'] === (int) $datos['ola']['autor_id']
@@ -87,7 +87,7 @@ final class Controlador
                 fecha($datos['fecha'] ?? null), texto($datos['documento'] ?? null, 100, 'documento'),
                 entero($datos['recogidas'] ?? null, 'unidades recogidas'), $this->pedidos($datos));
         } else {
-            $id = entero($datos['id'] ?? null, 'ola');
+            $id = entero($datos['id'] ?? null, 'reparto');
             $version = entero($datos['version'] ?? null, 'versión');
             match ($accion) {
                 'reenviar' => $preparacion->reenviar($actor, $id, $version,
