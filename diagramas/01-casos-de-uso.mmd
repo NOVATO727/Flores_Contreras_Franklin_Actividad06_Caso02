@@ -1,0 +1,25 @@
+---
+title: Casos de uso del reparto
+config:
+  theme: neutral
+---
+flowchart LR
+    R[Recolector]
+    E[Empacador]
+    A[Auditoría]
+    subgraph Sistema["Reparto de útiles"]
+        CU01([CU01 Consultar expediente])
+        CU02([CU02 Enviar o reenviar ola])
+        CU03([CU03 Confirmar reparto])
+        CU04([CU04 Devolver con motivo])
+        CU05([CU05 Consultar resumen de la sede])
+        CU06([CU06 Comprobar rol y sede])
+        CU07([CU07 Exportar CSV])
+    end
+    R --- CU01 & CU02
+    E --- CU01 & CU03 & CU04
+    A --- CU05
+    CU02 -. incluye .-> CU06
+    CU03 -. incluye .-> CU06
+    CU04 -. incluye .-> CU06
+    CU07 -. extiende .-> CU05

@@ -1,0 +1,88 @@
+---
+title: Clases del reparto
+config:
+  theme: neutral
+---
+classDiagram
+    direction TB
+    class Controlador {
+        +atender(metodo, consulta, formulario)
+    }
+    class PreparacionOla {
+        +enviar(actor, referencia, fecha, documento, unidades, ids)
+        +devolver(actor, id, version, motivo)
+        +reenviar(actor, id, version, documento, unidades, ids)
+    }
+    class ConfirmacionOla {
+        +confirmar(actor, id, version, recogidas, clave) int
+    }
+    class ReglasReparto {
+        +repartir(pedidos, recogidas, stock) array
+    }
+    class ConsultaOla {
+        +lista(actor) array
+        +detalle(actor, id) array
+    }
+    class Repositorio {
+        <<interface>>
+        +buscarOla(id, bloquear) array
+        +pedidosDe(id, version) array
+        +buscarClave(actor, clave) array
+        +transaccion(operacion)
+    }
+    class RepositorioPDO {
+        +fila(sql, parametros) array
+        +filas(sql, parametros) array
+        +ejecutar(sql, parametros) int
+    }
+    class Reporte {
+        <<abstract>>
+        +mostrar(actor, consulta)
+    }
+    class ReporteHTML
+    class ReporteCSV
+    class Ola {
+        <<registro>>
+        sede_id, referencia, autor_id
+        fecha, version, estado
+    }
+    class OlaVersion {
+        <<registro>>
+        documento, recogidas, autor_id
+    }
+    class Confirmacion {
+        <<registro>>
+        actor_id, clave, huella
+        unidades, stock_final
+    }
+    class Reparto {
+        <<registro>>
+        demanda, unidades, faltantes
+    }
+    class Pedido {
+        <<registro>>
+        codigo, prioridad, registrado_en, solicitadas
+    }
+    class Pendiente {
+        <<registro>>
+        pedido_id, ola_id, unidades
+    }
+    Controlador ..> PreparacionOla
+    Controlador ..> ConfirmacionOla
+    Controlador ..> ConsultaOla
+    Controlador ..> Reporte
+    ConfirmacionOla ..> ReglasReparto
+    PreparacionOla --> Repositorio
+    ConfirmacionOla --> Repositorio
+    ConsultaOla --> Repositorio
+    Reporte --> Repositorio
+    Repositorio <|.. RepositorioPDO
+    Reporte <|-- ReporteHTML
+    Reporte <|-- ReporteCSV
+    RepositorioPDO ..> Ola : lee y guarda
+    Ola "1" *-- "1..*" OlaVersion
+    OlaVersion "*" -- "1..*" Pedido : ola_pedidos
+    Ola "1" *-- "0..1" Confirmacion
+    Confirmacion "1" *-- "1..*" Reparto
+    Pedido "1" -- "*" Reparto
+    Pedido "1" -- "0..1" Pendiente

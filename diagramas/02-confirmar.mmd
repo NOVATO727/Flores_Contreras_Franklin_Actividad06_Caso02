@@ -1,0 +1,42 @@
+---
+title: Confirmación de una ola
+config:
+  theme: neutral
+---
+sequenceDiagram
+    actor E as Empacador
+    participant C as Controlador
+    participant S as ConfirmacionOla
+    participant D as RepositorioPDO / MySQL
+    E->>C: POST confirmar (ola, versión, unidades, clave)
+    C->>S: confirmar con cuenta autenticada
+    S->>D: Consultar ola para verificar alcance
+    alt Rol, sede o autor no permitido
+        S-->>C: Error 403
+        C-->>E: 403 Acceso denegado
+    else Cuenta autorizada
+        S->>D: Iniciar transacción y bloquear ola
+        S->>D: Buscar confirmación por cuenta y clave
+        Note over S,D: Para una clave nueva, se comprueba versión y estado.<br/>Si están vigentes, se bloquea stock y se relee la demanda.
+        alt Misma clave y mismos datos
+            S->>D: Confirmar transacción sin escrituras
+            S-->>C: Identificador del comprobante anterior
+            C-->>E: 303 URL del mismo comprobante
+        else Clave en conflicto, versión anterior o cantidad inválida
+            S->>D: Revertir
+            S-->>C: Error 409
+            C-->>E: 409 Conflicto
+        else Datos actuales
+            S->>S: Calcular reparto por prioridad, hora y código
+            S->>D: Guardar stock, comprobante, reparto, pendientes e historial
+            alt Falla al guardar
+                S->>D: Revertir todos los cambios
+                S-->>C: Error de servidor
+                C-->>E: 500 Error al guardar
+            else Todo se guarda
+                S->>D: Confirmar transacción
+                S-->>C: Identificador del comprobante
+                C-->>E: 303 URL del comprobante
+            end
+        end
+    end
