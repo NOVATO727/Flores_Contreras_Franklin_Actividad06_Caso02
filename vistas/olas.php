@@ -17,7 +17,8 @@
             <?php foreach ($olas as $fila): ?>
                 <tr><td><strong>#<?= e($fila['id']) ?> · <?= e($fila['producto']) ?></strong><small><?= e($fila['autor']) ?></small></td>
                     <td><?= e($fila['fecha']) ?></td><td><?= e($fila['documento']) ?></td>
-                    <td class="numero"><?= e($fila['recogidas']) ?></td><td><span class="estado"><?= e($fila['estado']) ?></span></td>
+                    <td class="numero"><?= e($fila['recogidas']) ?></td>
+                    <td><span class="estado" data-estado="<?= e($fila['estado']) ?>"><?= e($fila['estado']) ?></span></td>
                     <td><a class="boton secundario" href="?vista=detalle&amp;id=<?= e($fila['id']) ?>"><?= $fila['estado'] === 'En revisión' && $actor['rol'] === 'empacador' ? 'Revisar' : 'Ver detalle' ?></a></td></tr>
             <?php endforeach ?>
             </tbody>

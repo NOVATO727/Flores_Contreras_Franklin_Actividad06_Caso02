@@ -8,6 +8,12 @@ classDiagram
     class Controlador {
         +atender(metodo, consulta, formulario)
     }
+    class Permisos {
+        +rol(actor, rol)
+        +ver(actor, ola)
+        +revisar(actor, ola)
+        +corregir(actor, ola)
+    }
     class PreparacionOla {
         +enviar(actor, referencia, fecha, documento, unidades, ids)
         +devolver(actor, id, version, motivo)
@@ -38,9 +44,26 @@ classDiagram
     class Reporte {
         <<abstract>>
         +mostrar(actor, consulta)
+        #renderizar(actor, desde, hasta, filas, totales)*
     }
-    class ReporteHTML
-    class ReporteCSV
+    class ReporteHTML {
+        #renderizar(actor, desde, hasta, filas, totales)
+    }
+    class ReporteCSV {
+        #renderizar(actor, desde, hasta, filas, totales)
+    }
+    class Sede {
+        <<registro>>
+        id, nombre
+    }
+    class Cuenta {
+        <<registro>>
+        id, usuario, rol, sede_id
+    }
+    class Stock {
+        <<registro>>
+        sede_id, referencia, unidades
+    }
     class Ola {
         <<registro>>
         sede_id, referencia, autor_id
@@ -67,11 +90,20 @@ classDiagram
         <<registro>>
         pedido_id, ola_id, unidades
     }
+    class Movimiento {
+        <<registro>>
+        ola_id, version_documento, actor_id
+        accion, motivo, fecha
+    }
     Controlador ..> PreparacionOla
     Controlador ..> ConfirmacionOla
     Controlador ..> ConsultaOla
     Controlador ..> Reporte
     ConfirmacionOla ..> ReglasReparto
+    PreparacionOla ..> Permisos
+    ConfirmacionOla ..> Permisos
+    ConsultaOla ..> Permisos
+    Reporte ..> Permisos
     PreparacionOla --> Repositorio
     ConfirmacionOla --> Repositorio
     ConsultaOla --> Repositorio
@@ -80,9 +112,17 @@ classDiagram
     Reporte <|-- ReporteHTML
     Reporte <|-- ReporteCSV
     RepositorioPDO ..> Ola : lee y guarda
+    Sede "1" -- "0..*" Cuenta
+    Sede "1" -- "0..*" Stock
+    Cuenta "1" -- "0..*" Ola : autor
+    Stock "1" -- "0..*" Ola : sede y referencia
+    Stock "1" -- "0..*" Pedido : sede y referencia
     Ola "1" *-- "1..*" OlaVersion
     OlaVersion "*" -- "1..*" Pedido : ola_pedidos
     Ola "1" *-- "0..1" Confirmacion
+    OlaVersion "1" -- "0..*" Movimiento
+    Cuenta "1" -- "0..*" Movimiento : actor
+    Cuenta "1" -- "0..*" Confirmacion : actor
     Confirmacion "1" *-- "1..*" Reparto
     Pedido "1" -- "*" Reparto
     Pedido "1" -- "0..1" Pendiente

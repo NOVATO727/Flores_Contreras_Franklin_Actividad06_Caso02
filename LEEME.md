@@ -44,6 +44,14 @@ La guía llama «ola» al grupo de pedidos que se prepara en un recorrido. En la
 
 El resumen agrupa cada pedido una sola vez. Suma las entregas de las olas dentro del rango elegido y toma el faltante del último reparto incluido. Se puede consultar lo mismo por MySQLi con `php sql/consulta-mysqli.php 1 2026-12-22 2026-12-22`. El primer valor es la sede, 1 para Centro y 2 para Sur.
 
+## Diagramas
+
+- [Casos de uso](diagramas/01-casos-de-uso.svg)
+- [Secuencia de confirmación](diagramas/02-confirmar.svg)
+- [Clases y registros](diagramas/03-clases.svg)
+
+Cada diagrama tiene su archivo Mermaid editable en `diagramas/`.
+
 ## Cómo repetir las pruebas
 
 En MySQL ejecuta `SOURCE sql/instalar-pruebas.sql` una sola vez. Crea una base aparte que el conjunto de pruebas reinicia en cada caso. En dos terminales nuevas y dentro del proyecto, pon estas variables de PowerShell antes de arrancar PHP. Aquí se usa `root` sin contraseña como en el entorno local de prueba. Si tiene clave, escribe la de tu instalación en ambas terminales.

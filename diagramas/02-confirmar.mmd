@@ -4,39 +4,67 @@ config:
   theme: neutral
 ---
 sequenceDiagram
-    actor E as Empacador
+    actor E as Navegador del empacador
     participant C as Controlador
     participant S as ConfirmacionOla
-    participant D as RepositorioPDO / MySQL
+    participant R as RepositorioPDO
+    participant D as MySQL
     E->>C: POST confirmar (ola, versión, unidades, clave)
     C->>S: confirmar con cuenta autenticada
-    S->>D: Consultar ola para verificar alcance
-    alt Rol, sede o autor no permitido
+    S->>R: Consultar ola
+    R->>D: SELECT de la ola
+    D-->>R: Sede, autor y estado
+    R-->>S: Datos de la ola
+    break Rol, sede o autor sin permiso
         S-->>C: Error 403
         C-->>E: 403 Acceso denegado
-    else Cuenta autorizada
-        S->>D: Iniciar transacción y bloquear ola
-        S->>D: Buscar confirmación por cuenta y clave
-        Note over S,D: Para una clave nueva, se comprueba versión y estado.<br/>Si están vigentes, se bloquea stock y se relee la demanda.
-        alt Misma clave y mismos datos
-            S->>D: Confirmar transacción sin escrituras
-            S-->>C: Identificador del comprobante anterior
-            C-->>E: 303 URL del mismo comprobante
-        else Clave en conflicto, versión anterior o cantidad inválida
-            S->>D: Revertir
-            S-->>C: Error 409
-            C-->>E: 409 Conflicto
-        else Datos actuales
-            S->>S: Calcular reparto por prioridad, hora y código
-            S->>D: Guardar stock, comprobante, reparto, pendientes e historial
-            alt Falla al guardar
-                S->>D: Revertir todos los cambios
-                S-->>C: Error de servidor
-                C-->>E: 500 Error al guardar
-            else Todo se guarda
-                S->>D: Confirmar transacción
-                S-->>C: Identificador del comprobante
-                C-->>E: 303 URL del comprobante
-            end
-        end
+    end
+    S->>R: Iniciar transacción y releer ola
+    R->>D: BEGIN y SELECT de ola FOR UPDATE
+    D-->>R: Fila bloqueada
+    R-->>S: Datos vigentes
+    S->>S: Permisos::revisar con la fila bloqueada
+    break Permiso rechazado en la segunda revisión
+        R->>D: ROLLBACK
+        S-->>C: Error 403
+        C-->>E: 403 Acceso denegado
+    end
+    S->>R: Buscar confirmación por cuenta y clave
+    R->>D: SELECT de confirmación FOR UPDATE
+    R-->>S: Confirmación registrada, si existe
+    break Misma cuenta, clave, ola y datos
+        R->>D: COMMIT sin escrituras
+        S-->>C: Comprobante original
+        C-->>E: 303 URL del mismo comprobante
+    end
+    break Clave usada con otros datos, versión anterior o estado distinto
+        R->>D: ROLLBACK
+        S-->>C: Error 409
+        C-->>E: 409 Conflicto
+    end
+    S->>R: Bloquear stock y releer documento y demanda
+    R->>D: SELECT de stock FOR UPDATE y lecturas de pedidos
+    R-->>S: Unidades y pedidos vigentes
+    break Cantidad o pedidos inválidos
+        R->>D: ROLLBACK
+        S-->>C: Error 409
+        C-->>E: 409 Conflicto
+    end
+    S->>S: Calcular reparto por prioridad, hora y código
+    S->>R: Guardar stock, confirmación y reparto
+    R->>D: UPDATE de stock e INSERT del resultado
+    alt Todo cubierto
+        R->>D: Eliminar pendientes completados
+    else Quedan unidades por entregar
+        R->>D: Guardar faltantes por pedido
+    end
+    S->>R: Aumentar versión y registrar movimiento
+    R->>D: UPDATE de ola e INSERT del historial
+    alt Falla de escritura en cualquier paso
+        R->>D: ROLLBACK
+        C-->>E: 500 Error al guardar
+    else Operación completada
+        R->>D: COMMIT
+        S-->>C: Identificador del comprobante
+        C-->>E: 303 URL del comprobante
     end

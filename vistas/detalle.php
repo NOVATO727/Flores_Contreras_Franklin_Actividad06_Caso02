@@ -6,7 +6,7 @@
         <h1>Reparto #<?= e($ola['id']) ?> · <?= e($producto['nombre']) ?></h1>
         <p>Documento <?= e($actual['documento']) ?> · Registrado por <?= e($actual['autor']) ?></p>
     </div>
-    <span class="estado"><?= e($ola['estado']) ?></span>
+    <span class="estado" data-estado="<?= e($ola['estado']) ?>"><?= e($ola['estado']) ?></span>
 </div>
 <dl class="indicadores">
     <div><dt>Unidades recogidas</dt><dd><?= e($actual['recogidas']) ?></dd></div>
