@@ -22,14 +22,16 @@ En Chrome, ingresé como `empacador_centro`, abrí la ola 1 con **Revisar** y co
 
 [Comprobante en Chrome](evidencias/P01/navegador.png) · [Resumen en Chrome](evidencias/P01/auditoria.png) · [CSV descargado](evidencias/P01/resumen.csv) · [Salida MySQLi](evidencias/P01/mysqli.txt)
 
-## Dónde se espera el turno
+## Cómo se evita confirmar dos veces
 
-Al confirmar, `ConfirmacionOla.php` pide a `RepositorioPDO.php` que bloquee la fila de la ola con `SELECT ... FOR UPDATE`. Así la segunda confirmación espera a que termine la primera. Antes de repartir, se bloquea también la fila de stock de esa sede y referencia. Si falla el guardado del historial, MySQL deshace toda la operación.
+Al confirmar, el sistema bloquea la fila de la ola con `SELECT ... FOR UPDATE` y vuelve a revisar los permisos. Si hay dos conexiones, la segunda espera y luego lee la versión que dejó la primera. Antes de calcular el reparto se bloquea también el stock de esa sede y producto.
+
+La clave primaria `confirmaciones.ola_id` permite guardar una sola confirmación por ola. `UNIQUE (actor_id, clave)` impide guardar dos veces la misma clave para una cuenta. Si el pedido sigue incompleto, la clave primaria `pendientes.pedido_id` permite actualizar su pendiente sin crear otro. Si falla el guardado del historial, MySQL deshace toda la operación.
 
 ## Asistencia utilizada
 
-Usé IA como apoyo. Me sugirió revisar primero la clave del envío. En P07 comprobé que el mismo envío abre el comprobante anterior. También probé que cambiar la cantidad con esa clave da error.
+Usé IA como apoyo. Me sugirió revisar primero la clave del envío. Ajusté el orden para buscar esa clave y comparar los datos antes de rechazar una versión anterior. En P07 comprobé que repetir el mismo envío abre el comprobante original y que cambiar la cantidad con esa misma clave devuelve 409.
 
 ## Versión probada
 
-Commit `353fcee1c8948d2a1827916bb7ed39c46904a5b4`. Las pruebas se ejecutaron con PHP 8.3.33 y MySQL 8.4.3. Las capturas se tomaron con Chrome contra la base de pruebas, separada de la base que abre la vista previa.
+Commit del código probado `a6503537c22d1737db5ed80ee2d51240dbd3b49f`. Las pruebas se ejecutaron con PHP 8.3.33 y MySQL 8.4.3. Las capturas muestran el diseño de escritorio de esta versión y se tomaron con Chrome en la base de pruebas.

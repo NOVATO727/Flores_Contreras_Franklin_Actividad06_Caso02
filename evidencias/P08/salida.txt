@@ -2,14 +2,14 @@ P08 | MySQL 8.4.3
 Datos iniciales Centro | ola 1 | versión 1 | stock 25 | recogidas 15
 OK | Ingreso empacador_centro en 8233 | 303
 OK | Ingreso empacador_centro2 en 8234 | 303
-Centro / Centro2 | HTTP 303 / 409
+Centro / Centro2 | HTTP 409 / 303
 OK | Un comprobante y un conflicto concurrente | [303,409]
 OK | Unidades entregadas por pedido | {"A":2,"B":6,"C":7}
 OK | Unidades pendientes por pedido | {"A":6}
 OK | Stock Centro | 10
 OK | Estado y versión | {"id":1,"estado":"Confirmada","version":2}
 OK | Una confirmación | 1
-OK | Un movimiento de confirmación | [{"ola_id":1,"version_documento":1,"actor_id":2,"accion":"Confirmar","motivo":null}]
+OK | Un movimiento de confirmación | [{"ola_id":1,"version_documento":1,"actor_id":3,"accion":"Confirmar","motivo":null}]
 OK | Ingreso auditoria_centro en 8233 | 303
 OK | GET del resumen HTML | 200
 OK | GET del resumen CSV | 200
