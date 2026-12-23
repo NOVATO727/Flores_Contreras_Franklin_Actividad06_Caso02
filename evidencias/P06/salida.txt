@@ -1,0 +1,15 @@
+P06 | MySQL 8.4.3
+Datos iniciales Centro | ola 1 | versión 1 | stock 25 | recogidas 15
+OK | Ingreso empacador_centro en 8233 | 303
+OK | Se provoca un fallo al guardar el historial | 500
+OK | Se deshacen stock, versión, comprobante, clave y reparto | {"olas":[{"id":1,"estado":"En revisión","version":1},{"id":2,"estado":"En revisión","version":1}],"stock":[{"sede_id":1,"unidades":25},{"sede_id":2,"unidades":10}],"confirmaciones":[],"repartos":[],"pendientes":[],"movimientos":[]}
+OK | POST Confirmar | 303
+OK | GET del comprobante | 200
+OK | Comprobante visible
+OK | Unidades entregadas por pedido | {"A":2,"B":6,"C":7}
+OK | Unidades pendientes por pedido | {"A":6}
+OK | Stock Centro | 10
+OK | Estado y versión | {"id":1,"estado":"Confirmada","version":2}
+OK | Una confirmación | 1
+OK | Un movimiento de confirmación | [{"ola_id":1,"version_documento":1,"actor_id":2,"accion":"Confirmar","motivo":null}]
+RESULTADO | Correcto

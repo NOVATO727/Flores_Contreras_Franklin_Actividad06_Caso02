@@ -1,0 +1,6 @@
+P03 | MySQL 8.4.3
+Datos iniciales Centro | ola 1 | versión 1 | stock 25 | recogidas 22
+OK | Ingreso empacador_centro en 8233 | 303
+OK | Se rechazan 22 unidades para una demanda de 21 | 409
+OK | Stock, versión, comprobante y movimientos sin cambios | {"olas":[{"id":1,"estado":"En revisión","version":1},{"id":2,"estado":"En revisión","version":1}],"stock":[{"sede_id":1,"unidades":25},{"sede_id":2,"unidades":10}],"confirmaciones":[],"repartos":[],"pendientes":[],"movimientos":[]}
+RESULTADO | Correcto

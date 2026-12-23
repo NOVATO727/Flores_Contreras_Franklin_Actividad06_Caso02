@@ -1,0 +1,14 @@
+Variacion | MySQL 8.4.3
+Datos iniciales Centro | ola 1 | versión 1 | stock 25 | recogidas 15
+OK | Se igualan las prioridades de A, B y C
+OK | Ingreso empacador_centro en 8233 | 303
+OK | POST Confirmar | 303
+OK | GET del comprobante | 200
+OK | Comprobante visible
+OK | Unidades entregadas por pedido | {"A":8,"B":6,"C":1}
+OK | Unidades pendientes por pedido | {"C":6}
+OK | Stock Centro | 10
+OK | Estado y versión | {"id":1,"estado":"Confirmada","version":2}
+OK | Una confirmación | 1
+OK | Un movimiento de confirmación | [{"ola_id":1,"version_documento":1,"actor_id":2,"accion":"Confirmar","motivo":null}]
+RESULTADO | Correcto

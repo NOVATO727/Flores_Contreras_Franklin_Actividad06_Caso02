@@ -1,0 +1,25 @@
+P01 | MySQL 8.4.3
+Datos iniciales Centro | ola 1 | versión 1 | stock 25 | recogidas 15
+OK | Ingreso empacador_centro en 8233 | 303
+OK | POST Confirmar | 303
+OK | GET del comprobante | 200
+OK | Comprobante visible
+OK | Unidades entregadas por pedido | {"A":2,"B":6,"C":7}
+OK | Unidades pendientes por pedido | {"A":6}
+OK | Stock Centro | 10
+OK | Estado y versión | {"id":1,"estado":"Confirmada","version":2}
+OK | Una confirmación | 1
+OK | Un movimiento de confirmación | [{"ola_id":1,"version_documento":1,"actor_id":2,"accion":"Confirmar","motivo":null}]
+OK | Ingreso auditoria_centro en 8233 | 303
+OK | GET del resumen HTML | 200
+OK | GET del resumen CSV | 200
+Salida CSV
+Sede,Fecha,Ola,Pedido,Demanda,Entregadas,Pendientes
+Centro,2026-12-22,1,A,8,2,6
+Centro,2026-12-22,1,B,6,6,0
+Centro,2026-12-22,1,C,7,7,0
+Centro,,,TOTAL,21,15,6
+OK | Mismos pedidos y cantidades en HTML y CSV | [["Centro","2026-12-22","1","A","8","2","6"],["Centro","2026-12-22","1","B","6","6","0"],["Centro","2026-12-22","1","C","7","7","0"]]
+OK | Mismos totales en HTML y CSV | ["Centro","","","TOTAL","21","15","6"]
+OK | El filtro de fechas quita las filas fuera del rango
+RESULTADO | Correcto

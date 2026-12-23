@@ -1,0 +1,12 @@
+P07 | MySQL 8.4.3
+Datos iniciales Centro | ola 1 | versión 1 | stock 25 | recogidas 15
+OK | Ingreso empacador_centro en 8233 | 303
+OK | POST Confirmar | 303
+OK | GET del comprobante | 200
+OK | Comprobante visible
+OK | Se repite la confirmación con la misma clave y datos | 303
+OK | Mismo comprobante | "?vista=detalle&id=1"
+OK | Cambiar datos con la misma clave da conflicto | 409
+OK | Una clave nueva no vuelve a confirmar la versión anterior | 409
+OK | No cambian stock, comprobante, reparto ni historial
+RESULTADO | Correcto

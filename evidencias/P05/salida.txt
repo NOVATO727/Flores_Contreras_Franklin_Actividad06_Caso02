@@ -1,0 +1,20 @@
+P05 | MySQL 8.4.3
+Datos iniciales Centro | ola 1 | versión 1 | stock 25 | recogidas 15
+OK | Ingreso empacador_sur en 8233 | 303
+OK | Empacador de Sur intenta ver Centro | 403
+OK | Empacador de Sur intenta confirmar Centro | 403
+OK | Las solicitudes de otra sede no modifican la base
+OK | Ingreso empacador_centro en 8233 | 303
+OK | POST Confirmar | 303
+OK | GET del comprobante | 200
+OK | Comprobante visible
+OK | Sur confirma su propia ola | 303
+OK | Ingreso auditoria_sur en 8233 | 303
+OK | Auditoría de Sur intenta exportar Centro | 403
+OK | Auditoría exporta su sede | 200
+Salida CSV
+Sede,Fecha,Ola,Pedido,Demanda,Entregadas,Pendientes
+Sur,2026-12-22,2,S-01,4,4,0
+Sur,,,TOTAL,4,4,0
+OK | Solo se exportan pedidos de Sur
+RESULTADO | Correcto

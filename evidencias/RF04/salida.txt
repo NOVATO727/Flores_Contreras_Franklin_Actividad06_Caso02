@@ -1,0 +1,13 @@
+RF04 | MySQL 8.4.3
+Datos iniciales Centro | ola 1 | versión 1 | stock 25 | recogidas 15
+OK | Ingreso recolector_centro en 8233 | 303
+OK | Ingreso empacador_centro en 8233 | 303
+OK | El recolector no puede confirmar | 403
+OK | Un empacador tampoco confirma una ola de la que es autor | 403
+OK | Empacador devuelve con motivo | 303
+OK | Se registra devolución y motivo | [{"ola_id":1,"version_documento":1,"actor_id":2,"accion":"Devolver","motivo":"Revisar conteo"}]
+OK | Recolector reenvía la versión corregida | 303
+OK | Se conserva el documento original y la versión corregida | [{"version":1,"documento":"Guía de recolección Centro 001","recogidas":15},{"version":2,"documento":"Guía Centro corregida","recogidas":14}]
+OK | El formulario anterior queda vencido | 409
+OK | El empacador confirma la versión nueva | 303
+RESULTADO | Correcto
