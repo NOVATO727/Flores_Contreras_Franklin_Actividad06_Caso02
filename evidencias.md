@@ -28,8 +28,8 @@ Al confirmar, `ConfirmacionOla.php` pide a `RepositorioPDO.php` que bloquee la f
 
 ## Asistencia utilizada
 
-Se usó IA durante la implementación. Una sugerencia fue buscar la clave de confirmación antes de revisar la versión. La prueba P07 comprobó que el envío repetido abre el mismo comprobante. El flujo también compara los datos del envío para rechazar una clave repetida con cantidades distintas.
+Usé IA como apoyo. Me sugirió revisar primero la clave del envío. En P07 comprobé que el mismo envío abre el comprobante anterior. También probé que cambiar la cantidad con esa clave da error.
 
 ## Versión probada
 
-Commit `56c5debc1084905f96d0230a502bf88b00a0e5ba`. Las pruebas se ejecutaron con PHP 8.3.33 y MySQL 8.4.3. Las capturas se tomaron con Chrome contra la base de pruebas, separada de la base que abre la vista previa.
+Commit `353fcee1c8948d2a1827916bb7ed39c46904a5b4`. Las pruebas se ejecutaron con PHP 8.3.33 y MySQL 8.4.3. Las capturas se tomaron con Chrome contra la base de pruebas, separada de la base que abre la vista previa.
